@@ -14,6 +14,7 @@
 </head>
 <body>
 <h1>Galuwa</h1>
+<p id="status"></p>
 <table id="grid"></table>
 <script>
 async function show() {
@@ -51,7 +52,23 @@ async function show() {
     }
   }
 }
-const refresh = () => show().catch(() => {
+async function showStatus() {
+  const line = document.getElementById('status');
+  try {
+    const res = await fetch('availability/galuwa-scrape-status.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    const { status, lastScrapeAt } = await res.json();
+    const when = new Date(lastScrapeAt).toLocaleString('en-AU', { timeZone: 'Australia/Sydney',
+      weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+    const ok = status === 'success';
+    line.textContent = (ok ? '✓ Last check worked: ' : '✗ Last check failed: ') + when;
+    line.style.color = ok ? '#2e7d32' : '#b3261e';
+  } catch {
+    line.textContent = 'Status unavailable';
+    line.style.color = '#111';
+  }
+}
+const refresh = () => (showStatus(), show()).catch(() => {
   const grid = document.getElementById('grid');
   if (!grid.rows.length) grid.insertRow().insertCell().textContent = 'Could not load';
 });
