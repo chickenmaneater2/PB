@@ -1,1 +1,62 @@
-<h1>Court availability</h1>
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galuwa</title>
+<style>
+  body { margin:16px 8px; font:14px Arial, sans-serif; background:#fff; color:#111; text-align:center; }
+  table { width:100%; max-width:760px; margin:0 auto; border-collapse:collapse; table-layout:fixed; }
+  th, td { border:1px solid #bbb; padding:8px 2px; }
+  th { background:#eee; }
+  td.open { background:#2e7d32; color:#fff; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>Galuwa</h1>
+<table id="grid"></table>
+<script>
+async function show() {
+  const res = await fetch('availability/galuwa-availability.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) throw new Error(res.status);
+  const data = await res.json();
+
+  const now = new Date(), zone = { timeZone: 'Australia/Sydney' };
+  const today = now.toLocaleDateString('en-CA', zone);
+  const clock = now.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit' });
+  const days = data.days.filter(d => d.date >= today);
+  const open = (d, t) => d.startTimes.includes(t) && (d.date > today || t > clock);
+  const times = [...new Set(days.flatMap(d => d.startTimes.filter(t => open(d, t))))].sort();
+
+  const grid = document.getElementById('grid');
+  grid.replaceChildren();
+  const head = grid.insertRow();
+  const cell = (row, text) => {
+    const th = document.createElement('th');
+    th.textContent = text;
+    row.append(th);
+  };
+  cell(head, '');
+  for (const d of days) {
+    const date = new Date(d.date + 'T00:00:00Z');
+    cell(head, date.toLocaleDateString('en-AU', { timeZone: 'UTC', weekday: 'short' }) + ' ' + date.getUTCDate());
+  }
+  for (const t of times) {
+    const row = grid.insertRow();
+    const [h, m] = t.split(':').map(Number);
+    cell(row, `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`);
+    for (const d of days) {
+      const td = row.insertCell();
+      if (open(d, t)) { td.textContent = '✓'; td.className = 'open'; }
+    }
+  }
+}
+const refresh = () => show().catch(() => {
+  const grid = document.getElementById('grid');
+  if (!grid.rows.length) grid.insertRow().insertCell().textContent = 'Could not load';
+});
+refresh();
+setInterval(refresh, 5 * 60 * 1000);
+</script>
+</body>
+</html>
