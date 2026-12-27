@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galuwa</title>
+<title>Court availability</title>
 <style>
   body { margin:12px 4px; font:14px Arial, sans-serif; background:#fff; color:#111; text-align:center; }
   h1 { margin:0 0 4px; }
+  h2 { margin:28px 0 4px; }
   table { width:100%; max-width:760px; margin:10px auto; border-collapse:collapse; table-layout:fixed; }
   th, td { border:1px solid #bbb; padding:8px 1px; }
   th { background:#eee; }
@@ -15,13 +16,21 @@
 </style>
 </head>
 <body>
-<h1>Galuwa</h1>
-<p id="status"></p>
-<table id="grid"></table>
+<h1>Court availability</h1>
+<form id="gate">
+  <input id="pw" type="password" placeholder="Password" aria-label="Password">
+  <button style="touch-action:manipulation">Enter</button>
+  <p id="wrong" role="alert"></p>
+</form>
+<div id="app" hidden>
+</div>
 <script>
 const $ = id => document.getElementById(id);
 const zone = { timeZone: 'Australia/Sydney' };
-let data;
+// One line per venue. "file" matches the start of its two JSON file names.
+const SITES = [
+  { title: 'Galuwa', file: 'galuwa' },
+];
 
 const mins = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 const label = m => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
@@ -33,15 +42,13 @@ function add(tag, parent, text = '') {
   return node;
 }
 
-function draw() {
-  if (!data) return;
+function draw(data, grid) {
   const now = new Date();
   const today = now.toLocaleDateString('en-CA', zone);
   const days = data.days.filter(d => d.date >= today);
   const clock = now.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit' });
   const upcoming = (day, t) => day.date > today || t > clock;
   const times = [...new Set(days.flatMap(d => d.startTimes.filter(t => upcoming(d, t))))].sort();
-  const grid = $('grid');
   grid.replaceChildren();
 
   const head = grid.insertRow();
@@ -71,26 +78,53 @@ async function load(file) {
   return res.json();
 }
 
-async function refresh() {
+async function refresh(site) {
+  const { file, status, grid } = site;
   try {
-    const { status, lastScrapeAt } = await load('galuwa-scrape-status.json');
-    const ok = status === 'success';
-    $('status').textContent = (ok ? '✓ Last check worked: ' : '✗ Last check failed: ') +
-      new Date(lastScrapeAt).toLocaleString('en-AU', { ...zone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-    $('status').style.color = ok ? '#2e7d32' : '#b3261e';
+    const last = await load(`${file}-scrape-status.json`);
+    const ok = last.status === 'success';
+    status.textContent = (ok ? '✓ Last check worked: ' : '✗ Last check failed: ') +
+      new Date(last.lastScrapeAt).toLocaleString('en-AU', { ...zone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+    status.style.color = ok ? '#2e7d32' : '#b3261e';
   } catch {
-    $('status').textContent = 'Status unavailable';
+    status.textContent = 'Status unavailable';
   }
   try {
-    data = await load('galuwa-availability.json');
-    draw();
+    draw(await load(`${file}-availability.json`), grid);
   } catch {
-    if (!data) $('grid').textContent = 'Could not load';
+    if (!grid.rows.length) grid.insertRow().insertCell().textContent = 'Could not load';
   }
 }
 
-refresh();
-setInterval(refresh, 5 * 60 * 1000);
+for (const site of SITES) {
+  add('h2', $('app'), site.title);
+  site.status = add('p', $('app'));
+  site.grid = add('table', $('app'));
+}
+
+function unlock() {
+  $('gate').hidden = true;
+  $('app').hidden = false;
+  const refreshAll = () => SITES.forEach(refresh);
+  refreshAll();
+  setInterval(refreshAll, 5 * 60 * 1000);
+}
+
+// Every password is "incorrect". Enter 10 times within 10 seconds unlocks.
+let taps = [];
+$('gate').onsubmit = event => {
+  event.preventDefault();
+  $('pw').value = '';
+  $('wrong').textContent = 'Incorrect password';
+  const now = Date.now();
+  taps = [...taps.filter(t => now - t < 10000), now];
+  if (taps.length < 10) return;
+  try { localStorage.setItem('galuwa-open', 'yes'); } catch {}
+  unlock();
+};
+
+// Remember this device after the first unlock
+try { if (localStorage.getItem('galuwa-open') === 'yes') unlock(); } catch {}
 </script>
 </body>
 </html>
