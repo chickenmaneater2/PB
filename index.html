@@ -30,6 +30,7 @@ const zone = { timeZone: 'Australia/Sydney' };
 // One line per venue. "file" matches the start of its two JSON file names.
 const SITES = [
   { title: 'Galuwa', file: 'galuwa' },
+  { title: 'Willoughby', file: 'willoughby' },
 ];
 
 const mins = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
@@ -42,14 +43,19 @@ function add(tag, parent, text = '') {
   return node;
 }
 
-function draw(data, grid) {
+function draw(data, box) {
   const now = new Date();
   const today = now.toLocaleDateString('en-CA', zone);
   const days = data.days.filter(d => d.date >= today);
   const clock = now.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit' });
   const upcoming = (day, t) => day.date > today || t > clock;
+  box.replaceChildren();
+  // One table per week, so long ranges still fit on a phone
+  for (let i = 0; i < days.length; i += 7) drawWeek(days.slice(i, i + 7), upcoming, add('table', box));
+}
+
+function drawWeek(days, upcoming, grid) {
   const times = [...new Set(days.flatMap(d => d.startTimes.filter(t => upcoming(d, t))))].sort();
-  grid.replaceChildren();
 
   const head = grid.insertRow();
   add('th', head);
@@ -79,7 +85,7 @@ async function load(file) {
 }
 
 async function refresh(site) {
-  const { file, status, grid } = site;
+  const { file, status, box } = site;
   try {
     const last = await load(`${file}-scrape-status.json`);
     const ok = last.status === 'success';
@@ -90,16 +96,16 @@ async function refresh(site) {
     status.textContent = 'Status unavailable';
   }
   try {
-    draw(await load(`${file}-availability.json`), grid);
+    draw(await load(`${file}-availability.json`), box);
   } catch {
-    if (!grid.rows.length) grid.insertRow().insertCell().textContent = 'Could not load';
+    if (!box.children.length) box.textContent = 'Could not load';
   }
 }
 
 for (const site of SITES) {
   add('h2', $('app'), site.title);
   site.status = add('p', $('app'));
-  site.grid = add('table', $('app'));
+  site.box = add('div', $('app'));
 }
 
 function unlock() {
