@@ -36,6 +36,15 @@ const SITES = [
 const mins = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 const label = m => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
 
+function ago(when) {
+  const total = Math.max(0, Math.floor((Date.now() - new Date(when)) / 60000));
+  const h = Math.floor(total / 60), m = total % 60;
+  const hours = h ? `${h} hour${h === 1 ? '' : 's'}` : '';
+  const minutes = `${m} min${m === 1 ? '' : 's'}`;
+  if (!total) return 'just now';
+  return [hours, m ? minutes : ''].filter(Boolean).join(' and ') + ' ago';
+}
+
 function add(tag, parent, text = '') {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -63,6 +72,11 @@ function drawWeek(days, upcoming, grid) {
     const date = new Date(d.date + 'T00:00:00Z');
     add('th', head, date.toLocaleDateString('en-AU', { timeZone: 'UTC', weekday: 'short' }) + ' ' + date.getUTCDate());
   }
+  if (!times.length) {
+    const cell = grid.insertRow().insertCell();
+    cell.colSpan = days.length + 1;
+    cell.textContent = 'Nothing available';
+  }
   for (const t of times) {
     const row = grid.insertRow();
     add('th', row, label(mins(t)));
@@ -89,9 +103,10 @@ async function refresh(site) {
   try {
     const last = await load(`${file}-scrape-status.json`);
     const ok = last.status === 'success';
-    status.textContent = (ok ? '✓ Last check worked: ' : '✗ Last check failed: ') +
-      new Date(last.lastScrapeAt).toLocaleString('en-AU', { ...zone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-    status.style.color = ok ? '#2e7d32' : '#b3261e';
+    status.textContent = (ok ? 'Last check: ' : 'Last check failed: ') +
+      new Date(last.lastScrapeAt).toLocaleString('en-AU', { ...zone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) +
+      ` (${ago(last.lastScrapeAt)})`;
+    status.style.color = ok ? '#111' : '#b3261e';
   } catch {
     status.textContent = 'Status unavailable';
   }
@@ -113,7 +128,7 @@ function unlock() {
   $('app').hidden = false;
   const refreshAll = () => SITES.forEach(refresh);
   refreshAll();
-  setInterval(refreshAll, 5 * 60 * 1000);
+  setInterval(refreshAll, 60 * 1000);
 }
 
 // Every password is "incorrect". Enter 10 times within 10 seconds unlocks.
