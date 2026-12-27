@@ -1,0 +1,623 @@
+{
+  "title": "Willoughby Leisure Centre Pickleball Availability",
+  "source": "https://www.willoughbyleisure.com.au/Facilities/Court-bookings",
+  "timeZone": "Australia/Sydney",
+  "durationMinutes": null,
+  "providers": [
+    "Pickleball Court 1",
+    "Pickleball Court 2",
+    "Pickleball Court 3",
+    "Pickleball Court 4",
+    "Pickleball Court 5",
+    "Pickleball Court 6",
+    "Pickleball Court 7",
+    "Pickleball Court 8"
+  ],
+  "addOns": [],
+  "generatedAt": "2026-12-27T04:24:29.454Z",
+  "days": [
+    {
+      "date": "2026-12-27",
+      "startTimes": [],
+      "courts": {
+        "Pickleball Court 1": [],
+        "Pickleball Court 2": [],
+        "Pickleball Court 3": [],
+        "Pickleball Court 4": [],
+        "Pickleball Court 5": [],
+        "Pickleball Court 6": [],
+        "Pickleball Court 7": [],
+        "Pickleball Court 8": []
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "startTimes": [],
+      "courts": {
+        "Pickleball Court 1": [],
+        "Pickleball Court 2": [],
+        "Pickleball Court 3": [],
+        "Pickleball Court 4": [],
+        "Pickleball Court 5": [],
+        "Pickleball Court 6": [],
+        "Pickleball Court 7": [],
+        "Pickleball Court 8": []
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "startTimes": [],
+      "courts": {
+        "Pickleball Court 1": [],
+        "Pickleball Court 2": [],
+        "Pickleball Court 3": [],
+        "Pickleball Court 4": [],
+        "Pickleball Court 5": [],
+        "Pickleball Court 6": [],
+        "Pickleball Court 7": [],
+        "Pickleball Court 8": []
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "startTimes": [],
+      "courts": {
+        "Pickleball Court 1": [],
+        "Pickleball Court 2": [],
+        "Pickleball Court 3": [],
+        "Pickleball Court 4": [],
+        "Pickleball Court 5": [],
+        "Pickleball Court 6": [],
+        "Pickleball Court 7": [],
+        "Pickleball Court 8": []
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "startTimes": [],
+      "courts": {
+        "Pickleball Court 1": [],
+        "Pickleball Court 2": [],
+        "Pickleball Court 3": [],
+        "Pickleball Court 4": [],
+        "Pickleball Court 5": [],
+        "Pickleball Court 6": [],
+        "Pickleball Court 7": [],
+        "Pickleball Court 8": []
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "startTimes": [],
+      "courts": {
+        "Pickleball Court 1": [],
+        "Pickleball Court 2": [],
+        "Pickleball Court 3": [],
+        "Pickleball Court 4": [],
+        "Pickleball Court 5": [],
+        "Pickleball Court 6": [],
+        "Pickleball Court 7": [],
+        "Pickleball Court 8": []
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "startTimes": [],
+      "courts": {
+        "Pickleball Court 1": [],
+        "Pickleball Court 2": [],
+        "Pickleball Court 3": [],
+        "Pickleball Court 4": [],
+        "Pickleball Court 5": [],
+        "Pickleball Court 6": [],
+        "Pickleball Court 7": [],
+        "Pickleball Court 8": []
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "startTimes": [],
+      "courts": {
+        "Pickleball Court 1": [],
+        "Pickleball Court 2": [],
+        "Pickleball Court 3": [],
+        "Pickleball Court 4": [],
+        "Pickleball Court 5": [],
+        "Pickleball Court 6": [],
+        "Pickleball Court 7": [],
+        "Pickleball Court 8": []
+      }
+    },
+    {
+      "date": "2027-01-04",
+      "startTimes": [
+        "07:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00"
+      ],
+      "courts": {
+        "Pickleball Court 1": [
+          "07:00",
+          "16:00"
+        ],
+        "Pickleball Court 2": [
+          "07:00"
+        ],
+        "Pickleball Court 3": [
+          "07:00",
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 4": [
+          "07:00",
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 5": [
+          "07:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 6": [
+          "07:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 7": [
+          "07:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 8": [
+          "07:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-05",
+      "startTimes": [
+        "07:00",
+        "10:30",
+        "11:00",
+        "12:00",
+        "12:30",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ],
+      "courts": {
+        "Pickleball Court 1": [
+          "07:00",
+          "10:30",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 2": [
+          "07:00",
+          "10:30",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 3": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 4": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 5": [
+          "07:00",
+          "10:30",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 6": [
+          "07:00",
+          "10:30",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 7": [
+          "07:00",
+          "10:30",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 8": [
+          "07:00",
+          "10:30",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "startTimes": [
+        "07:00",
+        "12:30",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00"
+      ],
+      "courts": {
+        "Pickleball Court 1": [
+          "07:00",
+          "16:00"
+        ],
+        "Pickleball Court 2": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 3": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 4": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 5": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 6": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 7": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 8": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-07",
+      "startTimes": [
+        "07:00",
+        "12:30",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ],
+      "courts": {
+        "Pickleball Court 1": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "17:00"
+        ],
+        "Pickleball Court 2": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "17:00"
+        ],
+        "Pickleball Court 3": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "17:00"
+        ],
+        "Pickleball Court 4": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "17:00"
+        ],
+        "Pickleball Court 5": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 6": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 7": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ],
+        "Pickleball Court 8": [
+          "07:00",
+          "12:30",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-08",
+      "startTimes": [
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00"
+      ],
+      "courts": {
+        "Pickleball Court 1": [
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 2": [
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 3": [
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 4": [
+          "15:00",
+          "16:00"
+        ],
+        "Pickleball Court 5": [
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 6": [
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 7": [
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 8": [
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "startTimes": [
+        "08:30",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00"
+      ],
+      "courts": {
+        "Pickleball Court 1": [
+          "08:30",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 2": [
+          "08:30",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 3": [
+          "08:30",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 4": [
+          "08:30",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 5": [
+          "08:30",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 6": [
+          "08:30",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 7": [
+          "08:30",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ],
+        "Pickleball Court 8": [
+          "08:30",
+          "09:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00"
+        ]
+      }
+    }
+  ]
+}
