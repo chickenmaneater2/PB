@@ -1,5 +1,5 @@
 {
-  "lastScrapeAt": "2026-12-28T09:14:02.135Z",
+  "lastScrapeAt": "2026-12-28T09:31:18.493Z",
   "status": "failed",
   "error": "Indoor Court A: opening availability for 2026-12-28: locator.waitFor: Timeout 25000ms exceeded."
 }

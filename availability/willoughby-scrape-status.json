@@ -1,5 +1,5 @@
 {
-  "lastScrapeAt": "2026-12-28T09:14:30.233Z",
-  "status": "failed",
-  "error": "Opening the council booking link: locator.click: Timeout 25000ms exceeded."
+  "lastScrapeAt": "2026-12-28T09:31:55.894Z",
+  "status": "success",
+  "error": null
 }
