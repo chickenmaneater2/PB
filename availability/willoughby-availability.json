@@ -14,22 +14,8 @@
     "Pickleball Court 8"
   ],
   "addOns": [],
-  "generatedAt": "2026-12-27T04:28:35.286Z",
+  "generatedAt": "2026-12-28T08:12:44.697Z",
   "days": [
-    {
-      "date": "2026-12-27",
-      "startTimes": [],
-      "courts": {
-        "Pickleball Court 1": [],
-        "Pickleball Court 2": [],
-        "Pickleball Court 3": [],
-        "Pickleball Court 4": [],
-        "Pickleball Court 5": [],
-        "Pickleball Court 6": [],
-        "Pickleball Court 7": [],
-        "Pickleball Court 8": []
-      }
-    },
     {
       "date": "2026-12-28",
       "startTimes": [],
@@ -616,6 +602,74 @@
           "16:00",
           "17:00",
           "18:00"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-10",
+      "startTimes": [
+        "11:30",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00"
+      ],
+      "courts": {
+        "Pickleball Court 1": [
+          "11:30",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00"
+        ],
+        "Pickleball Court 2": [
+          "11:30",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00"
+        ],
+        "Pickleball Court 3": [
+          "11:30",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00"
+        ],
+        "Pickleball Court 4": [
+          "11:30",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00"
+        ],
+        "Pickleball Court 5": [
+          "11:30",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00"
+        ],
+        "Pickleball Court 6": [
+          "11:30",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00"
+        ],
+        "Pickleball Court 7": [
+          "11:30",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00"
+        ],
+        "Pickleball Court 8": [
+          "11:30",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00"
         ]
       }
     }
