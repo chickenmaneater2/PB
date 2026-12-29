@@ -10,23 +10,23 @@
     "Indoor Court D"
   ],
   "addOns": [],
-  "generatedAt": "2026-12-29T08:00:42.862Z",
+  "generatedAt": "2026-12-29T08:30:45.584Z",
   "days": [
     {
       "date": "2026-12-29",
       "startTimes": [
-        "19:30"
+        "20:00"
       ],
       "courts": {
         "Indoor Court A": [
-          "19:30"
+          "20:00"
         ],
         "Indoor Court B": [],
         "Indoor Court C": [
-          "19:30"
+          "20:00"
         ],
         "Indoor Court D": [
-          "19:30"
+          "20:00"
         ]
       }
     },
