@@ -30,7 +30,8 @@ const zone = { timeZone: 'Australia/Sydney' };
 // One line per venue. "file" matches the start of its two JSON file names.
 const SITES = [
   { title: 'Galuwa', file: 'galuwa' },
-  { title: 'Willoughby', file: 'willoughby' },
+  // freeFor: each listed start means the court is free for this many minutes
+  { title: 'Willoughby', file: 'willoughby', freeFor: 60 },
 ];
 
 const mins = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
@@ -52,19 +53,38 @@ function add(tag, parent, text = '') {
   return node;
 }
 
-function draw(data, box) {
+const clockTime = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+// Turn start times into every half hour that each court is free
+function halfHours(day, freeFor) {
+  const courts = {};
+  for (const [court, starts] of Object.entries(day.courts)) {
+    courts[court] = [...new Set(starts.flatMap(t =>
+      Array.from({ length: freeFor / 30 }, (_, i) => clockTime(mins(t) + i * 30))))];
+  }
+  return { date: day.date, courts, startTimes: Object.values(courts).flat() };
+}
+
+function draw(data, box, freeFor) {
   const now = new Date();
   const today = now.toLocaleDateString('en-CA', zone);
-  const days = data.days.filter(d => d.date >= today);
+  let days = data.days.filter(d => d.date >= today);
+  if (freeFor) days = days.map(d => halfHours(d, freeFor));
   const clock = now.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit' });
   const upcoming = (day, t) => day.date > today || t > clock;
   box.replaceChildren();
   // One table per week, so long ranges still fit on a phone
-  for (let i = 0; i < days.length; i += 7) drawWeek(days.slice(i, i + 7), upcoming, add('table', box));
+  for (let i = 0; i < days.length; i += 7) drawWeek(days.slice(i, i + 7), upcoming, add('table', box), freeFor);
 }
 
-function drawWeek(days, upcoming, grid) {
-  const times = [...new Set(days.flatMap(d => d.startTimes.filter(t => upcoming(d, t))))].sort();
+function drawWeek(days, upcoming, grid, everyLine) {
+  let times = [...new Set(days.flatMap(d => d.startTimes.filter(t => upcoming(d, t))))].sort();
+
+  // Keep every half hour between the first and last, so booked gaps show as blank lines
+  if (everyLine && times.length) {
+    const first = mins(times[0]), last = mins(times[times.length - 1]);
+    times = Array.from({ length: (last - first) / 30 + 1 }, (_, i) => clockTime(first + i * 30));
+  }
 
   const head = grid.insertRow();
   add('th', head);
@@ -99,7 +119,7 @@ async function load(file) {
 }
 
 async function refresh(site) {
-  const { file, status, box } = site;
+  const { file, status, box, freeFor } = site;
   try {
     const last = await load(`${file}-scrape-status.json`);
     const ok = last.status === 'success';
@@ -111,7 +131,7 @@ async function refresh(site) {
     status.textContent = 'Status unavailable';
   }
   try {
-    draw(await load(`${file}-availability.json`), box);
+    draw(await load(`${file}-availability.json`), box, freeFor);
   } catch {
     if (!box.children.length) box.textContent = 'Could not load';
   }
