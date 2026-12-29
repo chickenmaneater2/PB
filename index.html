@@ -14,7 +14,7 @@
   td.open { padding:2px 1px; }
   /* Every court has its own spot; a court that isn't free leaves a white gap */
   .courts { display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; }
-  .courts.few { grid-template-columns:repeat(2, 1fr); }
+  td.letters { background:#2e7d32; color:#fff; font-weight:bold; font-size:12px; }
   .courts span { background:#2e7d32; color:#fff; font-weight:bold; font-size:11px; line-height:18px; }
   .courts span.off { visibility:hidden; }
 </style>
@@ -33,7 +33,7 @@ const $ = id => document.getElementById(id);
 const zone = { timeZone: 'Australia/Sydney' };
 // One line per venue. "file" matches the start of its two JSON file names.
 const SITES = [
-  { title: 'Galuwa', file: 'galuwa' },
+  { title: 'Galuwa (120min Available Slots)', file: 'galuwa' },
   // freeFor: each listed start means the court is free for this many minutes
   { title: 'Willoughby', file: 'willoughby', freeFor: 60 },
 ];
@@ -112,8 +112,13 @@ function drawWeek(days, upcoming, grid, everyLine, courts) {
       const free = courts.map(court => Boolean(day.courts[court]?.includes(t)));
       if (!free.includes(true)) continue;
       cell.className = 'open';
+      if (!everyLine) {
+        cell.className = 'letters';
+        cell.textContent = courts.filter((c, i) => free[i]).map(c => c.split(' ').pop()).join(' ');
+        continue;
+      }
       const spots = add('div', cell);
-      spots.className = courts.length > 4 ? 'courts' : 'courts few';
+      spots.className = 'courts';
       courts.forEach((court, i) => {
         const spot = add('span', spots, court.split(' ').pop());
         if (!free[i]) spot.className = 'off';
