@@ -11,8 +11,12 @@
   table { width:100%; max-width:760px; margin:10px auto; border-collapse:collapse; table-layout:fixed; }
   th, td { border:1px solid #bbb; padding:8px 1px; }
   th { background:#eee; }
-  td.open { background:#2e7d32; color:#fff; font-weight:bold; font-size:12px; }
-  td.open span { display:inline-block; }
+  td.open { padding:2px 1px; }
+  /* Every court has its own spot; a court that isn't free leaves a white gap */
+  .courts { display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; }
+  .courts.few { grid-template-columns:repeat(2, 1fr); }
+  .courts span { background:#2e7d32; color:#fff; font-weight:bold; font-size:11px; line-height:18px; }
+  .courts span.off { visibility:hidden; }
 </style>
 </head>
 <body>
@@ -73,11 +77,13 @@ function draw(data, box, freeFor) {
   const clock = now.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit' });
   const upcoming = (day, t) => day.date > today || t > clock;
   box.replaceChildren();
+  const courts = [...new Set(data.days.flatMap(d => Object.keys(d.courts)))]
+    .sort((a, b) => a.localeCompare(b, 'en-AU', { numeric: true }));
   // One table per week, so long ranges still fit on a phone
-  for (let i = 0; i < days.length; i += 7) drawWeek(days.slice(i, i + 7), upcoming, add('table', box), freeFor);
+  for (let i = 0; i < days.length; i += 7) drawWeek(days.slice(i, i + 7), upcoming, add('table', box), freeFor, courts);
 }
 
-function drawWeek(days, upcoming, grid, everyLine) {
+function drawWeek(days, upcoming, grid, everyLine, courts) {
   let times = [...new Set(days.flatMap(d => d.startTimes.filter(t => upcoming(d, t))))].sort();
 
   // Keep every half hour between the first and last, so booked gaps show as blank lines
@@ -103,11 +109,15 @@ function drawWeek(days, upcoming, grid, everyLine) {
     for (const day of days) {
       const cell = row.insertCell();
       if (!upcoming(day, t)) continue;
-      for (const [court, starts] of Object.entries(day.courts)) {
-        if (!starts.includes(t)) continue;
-        cell.className = 'open';
-        add('span', cell, `(${court.split(' ').pop()})`);
-      }
+      const free = courts.map(court => Boolean(day.courts[court]?.includes(t)));
+      if (!free.includes(true)) continue;
+      cell.className = 'open';
+      const spots = add('div', cell);
+      spots.className = courts.length > 4 ? 'courts' : 'courts few';
+      courts.forEach((court, i) => {
+        const spot = add('span', spots, court.split(' ').pop());
+        if (!free[i]) spot.className = 'off';
+      });
     }
   }
 }
