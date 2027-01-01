@@ -10,29 +10,27 @@
     "Indoor Court D"
   ],
   "addOns": [],
-  "generatedAt": "2027-01-01T05:30:46.328Z",
+  "generatedAt": "2027-01-01T06:00:45.767Z",
   "days": [
     {
       "date": "2027-01-01",
       "startTimes": [
-        "17:00",
-        "19:00"
+        "17:30",
+        "19:30"
       ],
       "courts": {
-        "Indoor Court A": [
-          "17:00"
-        ],
+        "Indoor Court A": [],
         "Indoor Court B": [
-          "17:00",
-          "19:00"
+          "17:30",
+          "19:30"
         ],
         "Indoor Court C": [
-          "17:00",
-          "19:00"
+          "17:30",
+          "19:30"
         ],
         "Indoor Court D": [
-          "17:00",
-          "19:00"
+          "17:30",
+          "19:30"
         ]
       }
     },
